@@ -1,0 +1,628 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  padding: 20px;
+  gap: 24px;
+  color: #f8fafc;
+  /* Nuansa Hijau Zamrud & Aksen Emas Perbankan Syariah */
+  background: 
+  url(gambar/bsh-image.png);
+  overflow-x: hidden;
+}
+
+/* --- SIDEBAR GLASSMORPHISM --- */
+.sidebar {
+  width: 275px;
+  height: calc(100vh - 40px);
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  border-radius: 22px;
+  background: rgba(6, 36, 28, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 76px;
+}
+
+.sidebar.collapsed .label,
+.sidebar.collapsed .chevron,
+.sidebar.collapsed .submenu {
+  display: none;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.brand-icon {
+  color: #fbbf24;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fbbf24;
+}
+
+.brand-text small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #f1f5f9;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fbbf24;
+}
+
+/* Daftar Menu */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(241, 245, 249, 0.8);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.24), rgba(16, 185, 129, 0.14));
+  color: #fde68a;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.3);
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+  opacity: 0.65;
+}
+
+.nav-group.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* Submenu Dropdown */
+.submenu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 32px;
+  margin: 4px 0 6px;
+}
+
+.nav-group.open .submenu {
+  display: flex;
+}
+
+.submenu-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: rgba(241, 245, 249, 0.68);
+  font-size: 0.84rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+  line-height: 1.35;
+}
+
+.submenu-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.submenu-item.active {
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.18);
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- AREA KONTEN / SECTION HALAMAN --- */
+.main-content {
+  flex: 1;
+  border-radius: 22px;
+  padding: 36px;
+  background: rgba(6, 36, 28, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.page-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  margin-bottom: 12px;
+}
+
+.page-section h1 {
+  font-size: 1.85rem;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.page-section p {
+  color: rgba(241, 245, 249, 0.78);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+
+.highlight-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fbbf24 !important;
+  margin-bottom: 4px !important;
+}
+
+.card small {
+  color: rgba(241, 245, 249, 0.6);
+}
+
+/* Form & Kalkulator */
+.form-card {
+  max-width: 480px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: #e2e8f0;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #fbbf24;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d97706, #fbbf24);
+  color: #022c22;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.result-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #ecfdf5;
+  font-size: 0.95rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+/* --- KALKULATOR ANGSURAN GLASSMORPHISM --- */
+.glass-panel {
+  border-radius: 18px;
+  background: rgba(6, 36, 28, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.glass-panel-accent {
+  height: 12px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.35), rgba(212, 175, 55, 0.3));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-body {
+  padding: 24px;
+}
+
+.calc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calc-row-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.glass-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(2, 24, 18, 0.45);
+  color: #f8fafc;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glass-input::placeholder {
+  color: rgba(241, 245, 249, 0.52);
+}
+
+.glass-input:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+}
+
+/* Radio Buttons */
+.calc-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 20px 0;
+}
+
+.calc-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  user-select: none;
+}
+
+.calc-radio input {
+  display: none;
+}
+
+.radio-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(217, 119, 6, 0.35);
+  border: 2px solid #f59e0b;
+  position: relative;
+  transition: 0.2s;
+}
+
+.calc-radio input:checked + .radio-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(2, 44, 34, 0.9), 0 0 0 5px #fbbf24;
+}
+
+/* Tombol Hitung & Reset */
+.calc-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-calc {
+  width: auto;
+  padding: 12px 26px;
+  letter-spacing: 0.5px;
+}
+
+.btn-glass-reset {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-glass-reset:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Ringkasan Hasil (2 Kartu Emas Glassmorphism) */
+.calc-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.summary-gold-card {
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.14));
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.summary-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+
+.summary-amount {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Tabel Rincian Angsuran */
+.table-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.table-header-bar h3 {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.table-method-badge {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+
+.glass-table-wrapper {
+  width: 100%;
+  max-height: 380px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.glass-table th,
+.glass-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-table th:first-child,
+.glass-table td:first-child {
+  text-align: center;
+}
+
+.glass-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(4, 47, 36, 0.95);
+  color: #fde68a;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.glass-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table-empty {
+  text-align: center !important;
+  color: rgba(241, 245, 249, 0.6);
+  padding: 28px 16px !important;
+}
+
+@media (max-width: 768px) {
+  .calc-row-split,
+  .calc-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+/* --- SIMULASI PLAFON PINJAMAN --- */
+.glass-select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.glass-select option {
+  background-color: #042f24;
+  color: #f8fafc;
+}
+
+.eligibility-box {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.eligibility-box.hidden {
+  display: none;
+}
+
+.eligibility-box.eligible {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+.eligibility-box.overlimit {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}

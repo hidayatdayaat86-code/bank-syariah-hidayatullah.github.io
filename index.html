@@ -7,625 +7,710 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="brand">
-          <i data-feather="layers" class="brand-icon"></i>
-          <div class="label brand-text">
-            <span>BANK SYARIAH</span>
-            <small>HIDAYATULLAH</small>
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: LANDING PAGE LOGIN (RATA KIRI & MINIMALIS)     -->
+    <!-- ========================================================= -->
+    <section id="landing-login" class="landing-wrapper">
+      <div class="landing-left-container">
+        <!-- Highlight Nama Bank di Kiri -->
+        <header class="landing-brand-header">
+          <div class="landing-brand-badge">
+            <i data-feather="layers"></i>
+            <span>Internet Banking Syariah</span>
           </div>
-        </div>
-        <button class="toggle-btn" id="toggleSidebar" title="Perkecil Sidebar">
-          <i data-feather="sidebar"></i>
-        </button>
-      </div>
-
-      <nav class="sidebar-nav">
-        <!-- Beranda -->
-        <button class="nav-item active" data-page="home">
-          <span class="nav-item-left">
-            <i data-feather="home"></i>
-            <span class="label">Beranda</span>
-          </span>
-        </button>
-
-        <!-- Kalkulator (Dropdown) -->
-        <div class="nav-group">
-          <button class="nav-item has-submenu" type="button">
-            <span class="nav-item-left">
-              <i data-feather="percent"></i>
-              <span class="label">Kalkulator</span>
-            </span>
-            <i class="chevron" data-feather="chevron-down"></i>
-          </button>
-          <div class="submenu">
-            <button class="submenu-item" data-page="simulasi-pinjaman">
-              Simulasi Pinjaman
-            </button>
-            <button class="submenu-item" data-page="simulasi-kredit">
-              Simulasi Kredit
-            </button>
-            <button class="submenu-item" data-page="simulasi-angsuran">
-              Simulasi Angsuran
-            </button>
-          </div>
-        </div>
-
-        <!-- Internet Banking (Dropdown) -->
-        <div class="nav-group">
-          <button class="nav-item has-submenu" type="button">
-            <span class="nav-item-left">
-              <i data-feather="globe"></i>
-              <span class="label">Internet Banking</span>
-            </span>
-            <i class="chevron" data-feather="chevron-down"></i>
-          </button>
-          <div class="submenu">
-            <button class="submenu-item" data-page="info-pelunasan">
-              Informasi Pelunasan
-            </button>
-            <button class="submenu-item" data-page="akses-nasabah">
-              Akses Nasabah
-            </button>
-          </div>
-        </div>
-
-        <!-- Keamanan & Legalitas (Dropdown) -->
-        <div class="nav-group">
-          <button class="nav-item has-submenu" type="button">
-            <span class="nav-item-left">
-              <i data-feather="shield"></i>
-              <span class="label">Keamanan & Legalitas</span>
-            </span>
-            <i class="chevron" data-feather="chevron-down"></i>
-          </button>
-          <div class="submenu">
-            <button class="submenu-item" data-page="kebijakan-privasi">
-              Kebijakan dan Privasi
-            </button>
-            <button class="submenu-item" data-page="keamanan-transaksi">
-              Informasi Keamanan Transaksi
-            </button>
-          </div>
-        </div>
-
-        <!-- Notifikasi -->
-        <button class="nav-item" data-page="notifikasi">
-          <span class="nav-item-left">
-            <i data-feather="bell"></i>
-            <span class="label">Notifikasi</span>
-          </span>
-        </button>
-
-        <!-- Mutasi & Tagihan -->
-        <button class="nav-item" data-page="mutasi">
-          <span class="nav-item-left">
-            <i data-feather="file-text"></i>
-            <span class="label">Mutasi & Tagihan</span>
-          </span>
-        </button>
-
-        <!-- Laporan Keuangan -->
-        <button class="nav-item" data-page="laporan">
-          <span class="nav-item-left">
-            <i data-feather="bar-chart-2"></i>
-            <span class="label">Laporan Keuangan</span>
-          </span>
-        </button>
-
-        <!-- Profil Nasabah -->
-        <button class="nav-item" data-page="profil">
-          <span class="nav-item-left">
-            <i data-feather="user"></i>
-            <span class="label">Profil Nasabah</span>
-          </span>
-        </button>
-      </nav>
-
-      <!-- Pengaturan di bagian bawah -->
-      <div class="sidebar-footer">
-        <button class="nav-item" data-page="pengaturan">
-          <span class="nav-item-left">
-            <i data-feather="sliders"></i>
-            <span class="label">Pengaturan</span>
-          </span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- KONTEN HALAMAN -->
-    <main class="main-content">
-      <!-- Beranda -->
-      <section id="home" class="page-section active">
-        <span class="badge">Layanan Perbankan Syariah</span>
-        <h1>Selamat Datang di Bank Syariah Hidayatullah</h1>
-        <p>
-          Solusi keuangan amanah, transparan, dan sesuai prinsip syariah untuk
-          kebutuhan pribadi maupun usaha Anda.
-        </p>
-        <div class="card-grid">
-          <div class="card">
-            <h3>Tabungan Wadiah</h3>
-            <p class="highlight-text">Rp 28.450.000</p>
-            <small>Bebas biaya administrasi bulanan</small>
-          </div>
-          <div class="card">
-            <h3>Pembiayaan Murabahah</h3>
-            <p class="highlight-text">Aktif • 12/24 Bln</p>
-            <small>Angsuran tetap hingga lunas</small>
-          </div>
-          <div class="card">
-            <h3>Nisbah Bagi Hasil</h3>
-            <p class="highlight-text">60% : 40%</p>
-            <small>Deposito Mudharabah Muthlaqah</small>
-          </div>
-        </div>
-      </section>
-
-    
-      
-
-      <!-- Submenu Kalkulator 2: Simulasi Kredit -->
-      <section id="simulasi-kredit" class="page-section">
-        <span class="badge">Kalkulator Syariah</span>
-        <h1>Simulasi Kredit Syariah (Murabahah)</h1>
-        <p>
-          Simulasi pembiayaan kepemilikan rumah (KPR Syariah), kendaraan, atau
-          barang produktif dengan margin jual beli yang disepakati di awal.
-        </p>
-        <div class="card">
-          <h3>Keunggulan Akad Murabahah</h3>
-          <p>
-            Harga jual dan margin keuntungan transparan sejak awal akad,
-            sehingga cicilan tidak berubah mengikuti fluktuasi pasar.
+          <h1 class="landing-bank-title">
+            BANK SYARIAH<br />
+            <span>HIDAYATULLAH</span>
+          </h1>
+          <p class="landing-bank-subtitle">
+            Layanan perbankan digital amanah, transparan, dan sesuai prinsip
+            syariah dalam satu genggaman.
           </p>
+        </header>
+
+        <!-- Card Login di Kiri (Glassmorphism Hijau Zamrud & Emas) -->
+        <div class="login-glass-card">
+          <div class="login-card-header">
+            <h2>Akses Nasabah</h2>
+            <p>Silakan masuk menggunakan User ID dan kata sandi Anda.</p>
+          </div>
+
+          <form id="loginForm" class="login-form">
+            <div class="form-group">
+              <label for="loginUserId">User ID / Nomor Rekening</label>
+              <input
+                type="text"
+                id="loginUserId"
+                class="glass-input"
+                placeholder="Masukkan User ID (contoh: nasabah01)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Kata Sandi</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="glass-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary btn-login">
+              <span>Masuk ke Layanan</span>
+              <i data-feather="arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="login-card-footer">
+            <i data-feather="lock"></i>
+            <span>Dilindungi enkripsi keamanan perbankan syariah</span>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Submenu Kalkulator 1: Simulasi Pinjaman -->
-      <section id="simulasi-pinjaman" class="page-section">
-        <span class="badge">Kalkulator Syariah</span>
-        <h1>SIMULASI PLAFON & KELAYAKAN PINJAMAN</h1>
-        <p>
-          Hitung batas maksimal pembiayaan syariah yang dapat Anda ajukan
-          berdasarkan rasio kemampuan angsuran bulanan (maksimal 40% dari
-          penghasilan bersih).
-        </p>
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: DASHBOARD UTAMA (TERSEMBUNYI SEBELUM LOGIN)    -->
+    <!-- ========================================================= -->
+    <div id="dashboard-app" class="dashboard-wrapper hidden">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <i data-feather="layers" class="brand-icon"></i>
+            <div class="label brand-text">
+              <span>BANK SYARIAH</span>
+              <small>HIDAYATULLAH</small>
+            </div>
+          </div>
+          <button
+            class="toggle-btn"
+            id="toggleSidebar"
+            title="Perkecil Sidebar"
+          >
+            <i data-feather="sidebar"></i>
+          </button>
+        </div>
 
-        <!-- Panel 1: Form Input Simulasi Pinjaman -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="calc-stack">
-              <select id="pinj-akad" class="glass-input glass-select">
-                <option value="murabahah" data-margin="8">
-                  Akad Murabahah — Pembiayaan Multiguna / Barang (Margin setara
-                  8%/thn)
-                </option>
-                <option value="mudharabah" data-margin="10">
-                  Akad Mudharabah — Pembiayaan Modal Usaha (Proyeksi setara
-                  10%/thn)
-                </option>
-                <option value="qardh" data-margin="0">
-                  Akad Qardhul Hasan — Pinjaman Kebajikan / Dana Talangan
-                  (Margin 0%)
-                </option>
-              </select>
+        <nav class="sidebar-nav">
+          <!-- Beranda -->
+          <button class="nav-item active" data-page="home">
+            <span class="nav-item-left">
+              <i data-feather="home"></i>
+              <span class="label">Beranda</span>
+            </span>
+          </button>
 
-              <div class="calc-row-split">
-                <input
-                  type="text"
-                  inputmode="numeric"
-                  id="pinj-income"
-                  class="glass-input"
-                  placeholder="Penghasilan Bersih / Bulan (Rp) — contoh: 10.000.000"
-                />
-                <input
-                  type="text"
-                  inputmode="numeric"
-                  id="pinj-existing"
-                  class="glass-input"
-                  placeholder="Cicilan Aktif Lain / Bulan (Rp) — Opsional"
-                />
+          <!-- Kalkulator (Dropdown) -->
+          <div class="nav-group">
+            <button class="nav-item has-submenu" type="button">
+              <span class="nav-item-left">
+                <i data-feather="percent"></i>
+                <span class="label">Kalkulator</span>
+              </span>
+              <i class="chevron" data-feather="chevron-down"></i>
+            </button>
+            <div class="submenu">
+              <button class="submenu-item" data-page="simulasi-pinjaman">
+                Simulasi Pinjaman
+              </button>
+              <button class="submenu-item" data-page="simulasi-kredit">
+                Simulasi Kredit
+              </button>
+              <button class="submenu-item" data-page="simulasi-angsuran">
+                Simulasi Angsuran
+              </button>
+            </div>
+          </div>
+
+          <!-- Internet Banking (Dropdown Diperbarui) -->
+          <div class="nav-group">
+            <button class="nav-item has-submenu" type="button">
+              <span class="nav-item-left">
+                <i data-feather="globe"></i>
+                <span class="label">Internet Banking</span>
+              </span>
+              <i class="chevron" data-feather="chevron-down"></i>
+            </button>
+            <div class="submenu">
+              <button class="submenu-item" data-page="info-pelunasan">
+                Informasi Pelunasan
+              </button>
+              <button class="submenu-item" data-page="transfer-dana">
+                Transfer & Pemindahbukuan
+              </button>
+              <button class="submenu-item" data-page="zakat-infak">
+                Zakat, Infak & Sedekah
+              </button>
+            </div>
+          </div>
+
+          <!-- Keamanan & Legalitas (Dropdown) -->
+          <div class="nav-group">
+            <button class="nav-item has-submenu" type="button">
+              <span class="nav-item-left">
+                <i data-feather="shield"></i>
+                <span class="label">Keamanan & Legalitas</span>
+              </span>
+              <i class="chevron" data-feather="chevron-down"></i>
+            </button>
+            <div class="submenu">
+              <button class="submenu-item" data-page="kebijakan-privasi">
+                Kebijakan dan Privasi
+              </button>
+              <button class="submenu-item" data-page="keamanan-transaksi">
+                Informasi Keamanan Transaksi
+              </button>
+            </div>
+          </div>
+
+          <!-- Profil Nasabah -->
+          <button class="nav-item" data-page="profil">
+            <span class="nav-item-left">
+              <i data-feather="user"></i>
+              <span class="label">Profil Nasabah</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Gambar Karakter & Logo BSH di Sidebar -->
+        <div class="sidebar-character">
+          <img
+            src="gambar/Waguri-bsh (2).png"
+            alt="Karakter BSH"
+            class="img-layer img-karakter"
+          />
+          <img
+            src="gambar/bsh-logo.png"
+            alt="Logo BSH"
+            class="img-layer img-logo-bsh"
+          />
+        </div>
+
+        <!-- Tombol Kembali ke Halaman Landing Page Login -->
+        <div class="sidebar-footer">
+          <button class="nav-item logout-nav" id="btnBackToLogin" type="button">
+            <span class="nav-item-left">
+              <i data-feather="log-out"></i>
+              <span class="label">Kembali ke Login</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- KONTEN HALAMAN -->
+      <main class="main-content">
+        <!-- Beranda -->
+        <section id="home" class="page-section active">
+          <span class="badge">Layanan Perbankan Syariah</span>
+          <h1>Selamat Datang di Bank Syariah Hidayatullah</h1>
+          <p>
+            Solusi keuangan amanah, transparan, dan sesuai prinsip syariah untuk
+            kebutuhan pribadi maupun usaha Anda.
+          </p>
+
+          <div class="card-grid">
+            <div class="card">
+              <h3>Tabungan Wadiah</h3>
+              <p class="highlight-text">Rp 28.450.000</p>
+              <small>Bebas biaya administrasi bulanan</small>
+            </div>
+            <div class="card">
+              <h3>Pembiayaan Murabahah</h3>
+              <p class="highlight-text">Aktif • 12/24 Bln</p>
+              <small>Angsuran tetap hingga lunas</small>
+            </div>
+            <div class="card">
+              <h3>Nisbah Bagi Hasil</h3>
+              <p class="highlight-text">60% : 40%</p>
+              <small>Deposito Mudharabah Muthlaqah</small>
+            </div>
+          </div>
+
+          <!-- Card Latar Belakang BSH (3 Kolom + Judul Tengah Atas) -->
+          <div class="card card-about">
+            <h2>Latar Belakang BSH</h2>
+
+            <div class="about-text left">
+              <h3>Sejarah & Visi</h3>
+              <p>
+                Bank Syariah Hidayatullah hadir sebagai lembaga keuangan syariah
+                yang berlandaskan prinsip keadilan, transparansi, dan bebas dari
+                unsur riba untuk mendorong pertumbuhan ekonomi umat.
+              </p>
+            </div>
+
+            <div class="about-image">
+              <img src="gambar/bsh-image.png" alt="Gedung Utama BSH" />
+              <small>Gedung Utama Bank Syariah Hidayatullah</small>
+            </div>
+
+            <div class="about-text right">
+              <h3>Komitmen Layanan</h3>
+              <p>
+                Didukung infrastruktur perbankan digital modern dan tata kelola
+                amanah, kami menyediakan layanan pembiayaan produktif serta
+                pengelolaan dana yang berkah bagi seluruh nasabah.
+              </p>
+            </div>
+
+            <div class="about-full-row">
+              <h2>Nilai & Prinsip Operasional</h2>
+              <p>
+                Setiap produk penghimpunan dan penyaluran dana diawasi langsung
+                oleh Dewan Pengawas Syariah guna menjamin kepatuhan penuh
+                terhadap fatwa dan regulasi perbankan nasional.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Submenu Kalkulator 1: Simulasi Pinjaman -->
+        <section id="simulasi-pinjaman" class="page-section">
+          <span class="badge">Kalkulator Syariah</span>
+          <h1>SIMULASI PLAFON & KELAYAKAN PINJAMAN</h1>
+          <p>
+            Hitung batas maksimal pembiayaan syariah yang dapat Anda ajukan
+            berdasarkan rasio kemampuan angsuran bulanan (maksimal 40% dari
+            penghasilan bersih).
+          </p>
+
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-stack">
+                <select id="pinj-akad" class="glass-input glass-select">
+                  <option value="murabahah" data-margin="8">
+                    Akad Murabahah — Pembiayaan Multiguna / Barang (Margin
+                    setara 8%/thn)
+                  </option>
+                  <option value="mudharabah" data-margin="10">
+                    Akad Mudharabah — Pembiayaan Modal Usaha (Proyeksi setara
+                    10%/thn)
+                  </option>
+                  <option value="qardh" data-margin="0">
+                    Akad Qardhul Hasan — Pinjaman Kebajikan / Dana Talangan
+                    (Margin 0%)
+                  </option>
+                </select>
+
+                <div class="calc-row-split">
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="pinj-income"
+                    class="glass-input"
+                    placeholder="Penghasilan Bersih / Bulan (Rp) — contoh: 10.000.000"
+                  />
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="pinj-existing"
+                    class="glass-input"
+                    placeholder="Cicilan Aktif Lain / Bulan (Rp) — Opsional"
+                  />
+                </div>
+
+                <div class="calc-row-split">
+                  <input
+                    type="number"
+                    id="pinj-tenor"
+                    class="glass-input"
+                    placeholder="Rencana Tenor (Bulan) — contoh: 24"
+                    min="3"
+                    max="120"
+                  />
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="pinj-request"
+                    class="glass-input"
+                    placeholder="Nominal Pinjaman yang Diajukan (Rp) — Opsional"
+                  />
+                </div>
               </div>
 
-              <div class="calc-row-split">
+              <div class="calc-actions" style="margin-top: 20px">
+                <button
+                  type="button"
+                  class="btn-primary btn-calc"
+                  id="btnHitungPinjaman"
+                >
+                  CEK LIMIT PINJAMAN
+                </button>
+                <button
+                  type="button"
+                  class="btn-glass-reset"
+                  id="btnResetPinjaman"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-summary-grid">
+                <div class="summary-gold-card">
+                  <span class="summary-title">MAKSIMAL PLAFON PINJAMAN</span>
+                  <div class="summary-amount" id="valMaxPlafon">Rp 0</div>
+                </div>
+                <div class="summary-gold-card">
+                  <span class="summary-title">KAPASITAS ANGSURAN / BULAN</span>
+                  <div class="summary-amount" id="valMaxAngsuran">Rp 0</div>
+                </div>
+              </div>
+              <div id="pinjStatusBox" class="eligibility-box hidden"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="table-header-bar">
+                <h3>Tabel Simulasi Limit Berdasarkan Pilihan Tenor</h3>
+                <span class="table-method-badge" id="infoAkadPinjaman"
+                  >Akad: Murabahah (8%/thn)</span
+                >
+              </div>
+              <div class="glass-table-wrapper">
+                <table class="glass-table">
+                  <thead>
+                    <tr>
+                      <th>Tenor</th>
+                      <th>Maksimal Plafon</th>
+                      <th>Estimasi Angsuran / Bln</th>
+                      <th>Total Margin</th>
+                      <th>Total Pengembalian</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelPinjamanBody">
+                    <tr>
+                      <td colspan="5" class="table-empty">
+                        Masukkan penghasilan bulanan dan rencana tenor lalu klik
+                        <strong>CEK LIMIT PINJAMAN</strong>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Submenu Kalkulator 2: Simulasi Kredit -->
+        <section id="simulasi-kredit" class="page-section">
+          <span class="badge">Kalkulator Syariah</span>
+          <h1>Simulasi Kredit Syariah (Murabahah)</h1>
+          <p>
+            Simulasi pembiayaan kepemilikan rumah (KPR Syariah), kendaraan, atau
+            barang produktif dengan margin jual beli yang disepakati di awal.
+          </p>
+          <div class="card">
+            <h3>Keunggulan Akad Murabahah</h3>
+            <p>
+              Harga jual dan margin keuntungan transparan sejak awal akad,
+              sehingga cicilan tidak berubah mengikuti fluktuasi pasar.
+            </p>
+          </div>
+        </section>
+
+        <!-- Submenu Kalkulator 3: Simulasi Angsuran -->
+        <section id="simulasi-angsuran" class="page-section">
+          <span class="badge">Kalkulator Syariah</span>
+          <h1>KALKULATOR ANGSURAN PEMBIAYAAN</h1>
+          <p>
+            Hitung simulasi cicilan bulanan menggunakan metode Anuitas, Flat,
+            atau Efektif beserta jadwal rincian pembayarannya.
+          </p>
+
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-stack">
+                <label for="calc-amount"
+                  >Tanggal Peminjaman (Tanggal Angsuran)</label
+                >
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="calc-amount"
+                  class="glass-input"
+                  placeholder="Jumlah Pembiayaan / Pinjaman (Rp) — contoh: 50.000.000"
+                />
+                <label for="calc-rate"
+                  >Tanggal Peminjaman (Tanggal Angsuran)</label
+                >
                 <input
                   type="number"
-                  id="pinj-tenor"
+                  id="calc-rate"
                   class="glass-input"
-                  placeholder="Rencana Tenor (Bulan) — contoh: 24"
-                  min="3"
-                  max="120"
+                  placeholder="Margin / Bagi Hasil per Tahun (%) — contoh: 10"
+                  min="0"
+                  max="100"
+                  step="0.1"
                 />
-                <input
-                  type="text"
-                  inputmode="numeric"
-                  id="pinj-request"
-                  class="glass-input"
-                  placeholder="Nominal Pinjaman yang Diajukan (Rp) — Opsional"
-                />
+                <label for="calc-tenor"
+                  >Tanggal Peminjaman (Tanggal Angsuran)</label
+                >
+                <div class="calc-row-split">
+                  <input
+                    type="number"
+                    id="calc-tenor"
+                    class="glass-input"
+                    placeholder="Tenor (Bulan)"
+                    min="1"
+                    max="360"
+                  />
+                  <div class="calc-field">
+                    <label for="calc-start-date"
+                      >Tanggal Peminjaman (Tanggal Angsuran)</label
+                    >
+                    <input
+                      type="date"
+                      id="calc-start-date"
+                      class="glass-input"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-radio-group">
+                <label class="calc-radio">
+                  <input
+                    type="radio"
+                    name="calc-method"
+                    value="anuitas"
+                    checked
+                  />
+                  <span class="radio-dot"></span>
+                  <span>Anuitas</span>
+                </label>
+                <label class="calc-radio">
+                  <input type="radio" name="calc-method" value="flat" />
+                  <span class="radio-dot"></span>
+                  <span>Flat</span>
+                </label>
+                <label class="calc-radio">
+                  <input type="radio" name="calc-method" value="efektif" />
+                  <span class="radio-dot"></span>
+                  <span>Efektif</span>
+                </label>
+              </div>
+
+              <div class="calc-actions">
+                <button
+                  type="button"
+                  class="btn-primary btn-calc"
+                  id="btnHitungAngsuran"
+                >
+                  HITUNG ANGSURAN
+                </button>
+                <button
+                  type="button"
+                  class="btn-glass-reset"
+                  id="btnResetAngsuran"
+                >
+                  Reset
+                </button>
               </div>
             </div>
-
-            <div class="calc-actions" style="margin-top: 20px">
-              <button
-                type="button"
-                class="btn-primary btn-calc"
-                id="btnHitungPinjaman"
-              >
-                CEK LIMIT PINJAMAN
-              </button>
-              <button
-                type="button"
-                class="btn-glass-reset"
-                id="btnResetPinjaman"
-              >
-                Reset
-              </button>
-            </div>
           </div>
-        </div>
 
-        <!-- Panel 2: Ringkasan Limit & Status Kelayakan -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="calc-summary-grid">
-              <div class="summary-gold-card">
-                <span class="summary-title">MAKSIMAL PLAFON PINJAMAN</span>
-                <div class="summary-amount" id="valMaxPlafon">Rp 0</div>
-              </div>
-              <div class="summary-gold-card">
-                <span class="summary-title">KAPASITAS ANGSURAN / BULAN</span>
-                <div class="summary-amount" id="valMaxAngsuran">Rp 0</div>
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-summary-grid">
+                <div class="summary-gold-card">
+                  <span class="summary-title" id="labelAngsuran"
+                    >ANGSURAN PER BULAN</span
+                  >
+                  <div class="summary-amount" id="valAngsuran">Rp 0</div>
+                </div>
+                <div class="summary-gold-card">
+                  <span class="summary-title">TOTAL PEMBAYARAN</span>
+                  <div class="summary-amount" id="valTotal">Rp 0</div>
+                </div>
               </div>
             </div>
-
-            <!-- Kotak Status Kelayakan Pengajuan -->
-            <div id="pinjStatusBox" class="eligibility-box hidden"></div>
           </div>
-        </div>
 
-        <!-- Panel 3: Tabel Perbandingan Plafon Berdasarkan Tenor -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="table-header-bar">
-              <h3>Tabel Simulasi Limit Berdasarkan Pilihan Tenor</h3>
-              <span class="table-method-badge" id="infoAkadPinjaman"
-                >Akad: Murabahah (8%/thn)</span
-              >
-            </div>
-            <div class="glass-table-wrapper">
-              <table class="glass-table">
-                <thead>
-                  <tr>
-                    <th>Tenor</th>
-                    <th>Maksimal Plafon</th>
-                    <th>Estimasi Angsuran / Bln</th>
-                    <th>Total Margin</th>
-                    <th>Total Pengembalian</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelPinjamanBody">
-                  <tr>
-                    <td colspan="5" class="table-empty">
-                      Masukkan penghasilan bulanan dan rencana tenor lalu klik
-                      <strong>CEK LIMIT PINJAMAN</strong>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="table-header-bar">
+                <h3>Tabel Rincian Angsuran</h3>
+                <span class="table-method-badge" id="infoMetodeTabel"
+                  >Metode: Anuitas</span
+                >
+              </div>
+              <div class="glass-table-wrapper">
+                <table class="glass-table">
+                  <thead>
+                    <tr>
+                      <th>Bulan</th>
+                      <th>Tanggal Angsuran</th>
+                      <th>Angsuran Pokok</th>
+                      <th>Margin / Imbal Hasil</th>
+                      <th>Total Angsuran</th>
+                      <th>Sisa Pokok</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelAngsuranBody">
+                    <tr>
+                      <td colspan="6" class="table-empty">
+                        Masukkan modal awal, margin, tenor, dan tanggal
+                        peminjaman lalu klik <strong>HITUNG ANGSURAN</strong>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Submenu Kalkulator 3: Simulasi Angsuran -->
-      <section id="simulasi-angsuran" class="page-section">
-        <span class="badge">Kalkulator Syariah</span>
-        <h1>KALKULATOR ANGSURAN PEMBIAYAAN</h1>
-        <p>
-          Hitung simulasi cicilan bulanan menggunakan metode Anuitas, Flat, atau
-          Efektif beserta jadwal rincian pembayarannya.
-        </p>
+        <!-- Submenu Internet Banking 1: Informasi Pelunasan -->
+        <section id="info-pelunasan" class="page-section">
+          <span class="badge">Internet Banking</span>
+          <h1>Informasi Pelunasan</h1>
+          <p>
+            Cek sisa pokok pembiayaan, jadwal jatuh tempo terdekat, serta
+            prosedur pelunasan dipercepat (Muqassah).
+          </p>
+          <div class="card">
+            <h3>Status Pembiayaan Berjalan</h3>
+            <p>
+              Sisa kewajiban: <strong>Rp 14.200.000</strong> • Jatuh tempo
+              berikutnya: <strong>Tanggal 25 setiap bulan</strong>.
+            </p>
+          </div>
+        </section>
 
-        <!-- Panel 1: Form Input Kalkulator -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="calc-stack">
+        <!-- Submenu Internet Banking 2: Transfer & Pemindahbukuan -->
+        <section id="transfer-dana" class="page-section">
+          <span class="badge">Internet Banking</span>
+          <h1>Transfer & Pemindahbukuan</h1>
+          <p>
+            Kirim dana antarrekening Bank Syariah Hidayatullah maupun transfer
+            real-time BI-FAST ke bank syariah dan nasional lainnya.
+          </p>
+          <div class="card form-card">
+            <div class="form-group">
+              <label for="rekTujuan">Nomor Rekening Tujuan</label>
+              <input
+                type="text"
+                id="rekTujuan"
+                placeholder="Masukkan nomor rekening tujuan"
+              />
+            </div>
+            <div class="form-group">
+              <label for="nominalTransfer">Nominal Transfer (Rp)</label>
               <input
                 type="text"
                 inputmode="numeric"
-                id="calc-amount"
-                class="glass-input"
-                placeholder="Jumlah Pembiayaan / Pinjaman (Rp) — contoh: 50.000.000"
+                id="nominalTransfer"
+                placeholder="Contoh: 500.000"
               />
+            </div>
+            <button type="button" class="btn-primary" id="btnKirimTransfer">
+              Lanjutkan Transfer
+            </button>
+          </div>
+        </section>
+
+        <!-- Submenu Internet Banking 3: Zakat, Infak & Sedekah -->
+        <section id="zakat-infak" class="page-section">
+          <span class="badge">Internet Banking</span>
+          <h1>Zakat, Infak & Sedekah</h1>
+          <p>
+            Salurkan zakat maal, zakat penghasilan, infak, dan wakaf tunai
+            secara langsung melalui mitra lembaga amil zakat resmi.
+          </p>
+          <div class="card form-card">
+            <div class="form-group">
+              <label for="jenisZis">Jenis Penyaluran</label>
+              <select id="jenisZis" class="glass-input glass-select">
+                <option value="zakat-maal">Zakat Maal / Penghasilan</option>
+                <option value="infak">Infak & Sedekah Umum</option>
+                <option value="wakaf">Wakaf Tunai Produktif</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nominalZis">Nominal Penyaluran (Rp)</label>
               <input
-                type="number"
-                id="calc-rate"
-                class="glass-input"
-                placeholder="Margin / Bagi Hasil per Tahun (%) — contoh: 10"
-                min="0"
-                max="100"
-                step="0.1"
+                type="text"
+                inputmode="numeric"
+                id="nominalZis"
+                placeholder="Contoh: 250.000"
               />
-              <div class="calc-row-split">
-                <input
-                  type="number"
-                  id="calc-tenor"
-                  class="glass-input"
-                  placeholder="Tenor (Bulan)"
-                  min="1"
-                  max="360"
-                />
-                <input
-                  type="text"
-                  inputmode="numeric"
-                  id="calc-admin"
-                  class="glass-input"
-                  placeholder="Biaya Admin (Rp) — Opsional"
-                />
-              </div>
             </div>
-
-            <!-- Pilihan Metode Perhitungan -->
-            <div class="calc-radio-group">
-              <label class="calc-radio">
-                <input
-                  type="radio"
-                  name="calc-method"
-                  value="anuitas"
-                  checked
-                />
-                <span class="radio-dot"></span>
-                <span>Anuitas</span>
-              </label>
-              <label class="calc-radio">
-                <input type="radio" name="calc-method" value="flat" />
-                <span class="radio-dot"></span>
-                <span>Flat</span>
-              </label>
-              <label class="calc-radio">
-                <input type="radio" name="calc-method" value="efektif" />
-                <span class="radio-dot"></span>
-                <span>Efektif</span>
-              </label>
-            </div>
-
-            <!-- Tombol Aksi -->
-            <div class="calc-actions">
-              <button
-                type="button"
-                class="btn-primary btn-calc"
-                id="btnHitungAngsuran"
-              >
-                HITUNG ANGSURAN
-              </button>
-              <button
-                type="button"
-                class="btn-glass-reset"
-                id="btnResetAngsuran"
-              >
-                Reset
-              </button>
-            </div>
+            <button type="button" class="btn-primary" id="btnBayarZis">
+              Tunaikan Sekarang
+            </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Panel 2: Ringkasan Hasil Perhitungan -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="calc-summary-grid">
-              <div class="summary-gold-card">
-                <span class="summary-title" id="labelAngsuran"
-                  >ANGSURAN PER BULAN</span
-                >
-                <div class="summary-amount" id="valAngsuran">Rp 0</div>
-              </div>
-              <div class="summary-gold-card">
-                <span class="summary-title">TOTAL PEMBAYARAN</span>
-                <div class="summary-amount" id="valTotal">Rp 0</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: Tabel Rincian Angsuran per Bulan -->
-        <div class="glass-panel">
-          <div class="glass-panel-accent"></div>
-          <div class="glass-panel-body">
-            <div class="table-header-bar">
-              <h3>Tabel Rincian Angsuran</h3>
-              <span class="table-method-badge" id="infoMetodeTabel"
-                >Metode: Anuitas</span
-              >
-            </div>
-            <div class="glass-table-wrapper">
-              <table class="glass-table">
-                <thead>
-                  <tr>
-                    <th>Bulan</th>
-                    <th>Angsuran Pokok</th>
-                    <th>Margin / Imbal Hasil</th>
-                    <th>Total Angsuran</th>
-                    <th>Sisa Pokok</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelAngsuranBody">
-                  <tr>
-                    <td colspan="5" class="table-empty">
-                      Masukkan jumlah pembiayaan, margin, dan tenor lalu klik
-                      <strong>HITUNG ANGSURAN</strong>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Submenu Internet Banking 1: Informasi Pelunasan -->
-      <section id="info-pelunasan" class="page-section">
-        <span class="badge">Internet Banking</span>
-        <h1>Informasi Pelunasan</h1>
-        <p>
-          Cek sisa pokok pembiayaan, jadwal jatuh tempo terdekat, serta prosedur
-          pelunasan dipercepat (Muqassah).
-        </p>
-        <div class="card">
-          <h3>Status Pembiayaan Berjalan</h3>
+        <!-- Submenu Keamanan 1: Kebijakan dan Privasi -->
+        <section id="kebijakan-privasi" class="page-section">
+          <span class="badge">Keamanan & Legalitas</span>
+          <h1>Kebijakan dan Privasi</h1>
           <p>
-            Sisa kewajiban: <strong>Rp 14.200.000</strong> • Jatuh tempo
-            berikutnya: <strong>Tanggal 25 setiap bulan</strong>.
+            Bank Syariah Hidayatullah berkomitmen menjaga kerahasiaan data
+            pribadi nasabah sesuai regulasi perlindungan data dan prinsip
+            kehati-hatian perbankan.
           </p>
-        </div>
-      </section>
-
-      <!-- Submenu Internet Banking 2: Akses Nasabah -->
-      <section id="akses-nasabah" class="page-section">
-        <span class="badge">Internet Banking</span>
-        <h1>Akses Nasabah</h1>
-        <p>
-          Masuk ke layanan perbankan digital Bank Syariah Hidayatullah untuk
-          transfer antarbank, pembayaran zakat/infak, dan pembukaan rekening
-          online.
-        </p>
-        <div class="card form-card">
-          <div class="form-group">
-            <label for="userId">User ID / Nomor Rekening</label>
-            <input
-              type="text"
-              id="userId"
-              placeholder="Masukkan User ID Nasabah"
-            />
+          <div class="card">
+            <h3>Perlindungan Data Nasabah</h3>
+            <p>
+              Seluruh data identitas dan riwayat transaksi tidak pernah
+              dibagikan kepada pihak ketiga tanpa persetujuan resmi nasabah.
+            </p>
           </div>
-          <div class="form-group">
-            <label for="pin">Kata Sandi</label>
-            <input type="password" id="pin" placeholder="••••••••" />
-          </div>
-          <button type="button" class="btn-primary">
-            Masuk Layanan Nasabah
-          </button>
-        </div>
-      </section>
+        </section>
 
-      <!-- Submenu Keamanan 1: Kebijakan dan Privasi -->
-      <section id="kebijakan-privasi" class="page-section">
-        <span class="badge">Keamanan & Legalitas</span>
-        <h1>Kebijakan dan Privasi</h1>
-        <p>
-          Bank Syariah Hidayatullah berkomitmen menjaga kerahasiaan data pribadi
-          nasabah sesuai regulasi perlindungan data dan prinsip kehati-hatian
-          perbankan.
-        </p>
-        <div class="card">
-          <h3>Perlindungan Data Nasabah</h3>
+        <!-- Submenu Keamanan 2: Informasi Keamanan Transaksi -->
+        <section id="keamanan-transaksi" class="page-section">
+          <span class="badge">Keamanan & Legalitas</span>
+          <h1>Informasi Keamanan Transaksi</h1>
           <p>
-            Seluruh data identitas dan riwayat transaksi tidak pernah dibagikan
-            kepada pihak ketiga tanpa persetujuan resmi nasabah.
-          </p>
-        </div>
-      </section>
-
-      <!-- Submenu Keamanan 2: Informasi Keamanan Transaksi -->
-      <section id="keamanan-transaksi" class="page-section">
-        <span class="badge">Keamanan & Legalitas</span>
-        <h1>Informasi Keamanan Transaksi</h1>
-        <p>
-          Panduan bertransaksi aman menggunakan layanan digital Bank Syariah
-          Hidayatullah.
-        </p>
-        <div class="card">
-          <h3>Tips Keamanan Perbankan</h3>
-          <p>
-            Jangan pernah membagikan kode OTP, PIN, maupun kata sandi kepada
-            siapa pun, termasuk pihak yang mengatasnamakan Bank Syariah
+            Panduan bertransaksi aman menggunakan layanan digital Bank Syariah
             Hidayatullah.
           </p>
-        </div>
-      </section>
+          <div class="card">
+            <h3>Tips Keamanan Perbankan</h3>
+            <p>
+              Jangan pernah membagikan kode OTP, PIN, maupun kata sandi kepada
+              siapa pun, termasuk pihak yang mengatasnamakan Bank Syariah
+              Hidayatullah.
+            </p>
+          </div>
+        </section>
 
-      <!-- Menu Tunggal Lainnya -->
-      <section id="notifikasi" class="page-section">
-        <span class="badge">Pusat Informasi</span>
-        <h1>Notifikasi</h1>
-        <p>
-          Informasi terkini mengenai bagi hasil bulanan, jadwal pemeliharaan
-          sistem, dan program pembiayaan syariah.
-        </p>
-        <div class="card">
-          <h3>Distribusi Bagi Hasil Deposito</h3>
+        <!-- Menu Tunggal Lainnya -->
+
+        <section id="profil" class="page-section">
+          <span class="badge">Data Nasabah</span>
+          <h1>Profil Nasabah</h1>
           <p>
-            Bagi hasil bulan ini telah dikreditkan secara otomatis ke rekening
-            tabungan Anda.
+            Kelola data identitas diri, nomor ponsel terdaftar, alamat
+            korespondensi, dan ahli waris.
           </p>
-        </div>
-      </section>
-
-      <section id="mutasi" class="page-section">
-        <span class="badge">Layanan Rekening</span>
-        <h1>Mutasi & Tagihan</h1>
-        <p>
-          Riwayat transaksi debit/kredit rekening serta unduh e-Statement
-          bulanan dalam format PDF.
-        </p>
-        <div class="card">
-          <h3>e-Statement Tersedia</h3>
-          <p>Laporan mutasi rekening periode bulan berjalan siap diunduh.</p>
-        </div>
-      </section>
-
-      <section id="laporan" class="page-section">
-        <span class="badge">Analisis Keuangan</span>
-        <h1>Laporan Keuangan</h1>
-        <p>
-          Ringkasan arus kas pemasukan, pengeluaran, serta laporan distribusi
-          zakat dan dana kebajikan.
-        </p>
-        <div class="card">
-          <h3>Ringkasan Arus Kas</h3>
-          <p>
-            Total dana masuk dan keluar tercatat transparan sesuai prinsip
-            akuntansi syariah.
-          </p>
-        </div>
-      </section>
-
-      <section id="profil" class="page-section">
-        <span class="badge">Data Nasabah</span>
-        <h1>Profil Nasabah</h1>
-        <p>
-          Kelola data identitas diri, nomor ponsel terdaftar, alamat
-          korespondensi, dan ahli waris.
-        </p>
-        <div class="card">
-          <h3>Status Verifikasi Akun</h3>
-          <p>Identitas nasabah (KYC) telah terverifikasi penuh.</p>
-        </div>
-      </section>
-
-      <section id="pengaturan" class="page-section">
-        <span class="badge">Preferensi Sistem</span>
-        <h1>Pengaturan</h1>
-        <p>
-          Ubah PIN transaksi, batas limit transfer harian, dan preferensi
-          notifikasi keamanan.
-        </p>
-        <div class="card">
-          <h3>Keamanan Akun</h3>
-          <p>Otentikasi dua langkah aktif untuk setiap transaksi keluar.</p>
-        </div>
-      </section>
-    </main>
+          <div class="card">
+            <h3>Status Verifikasi Akun</h3>
+            <p>Identitas nasabah (KYC) telah terverifikasi penuh.</p>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script src="https://unpkg.com/feather-icons"></script>
+    <script src="kalkulator.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

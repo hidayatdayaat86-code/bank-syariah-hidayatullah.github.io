@@ -1,30 +1,194 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box; /* Memastikan padding & border tidak menambah lebar elemen */
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  padding: 20px;
-  gap: 24px;
-  color: #f8fafc;
-  /* Nuansa Hijau Zamrud & Aksen Emas Perbankan Syariah */
-  background: 
-  url(gambar/bsh-image.png);
-  overflow-x: hidden;
+  min-height: 100vh; /* Tinggi minimal layar penuh (100% tinggi viewport) */
+  color: #f8fafc; /* Warna teks default (putih keabu-abuan terang) */
+  overflow-x: hidden; /* Mencegah munculnya scroll horizontal ke samping */
+  background-color: #022c22;
 }
 
-/* --- SIDEBAR GLASSMORPHISM --- */
-.sidebar {
-  width: 275px;
-  height: calc(100vh - 40px);
-  position: sticky;
-  top: 20px;
+/* Class pembantu untuk menyembunyikan halaman (dipakai JS saat pindah Login <-> Dashboard) */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. LANDING PAGE LOGIN (HALAMAN AWAL)
+   Fungsi: Mengatur tampilan halaman login minimalis sebelum masuk ke dashboard.
+   ========================================================================== */
+.landing-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center; /* Posisi konten di tengah secara vertikal (atas-bawah) */
+  justify-content: center; /* Posisi konten rata tengah  */
+  padding: 48px 64px; /* Jarak ruang dari tepi layar */
+  /* Lapisan gelap gradasi di atas gambar latar belakang agar teks kiri tetap jelas terbaca */
+  background:
+    linear-gradient(
+      95deg,
+      rgba(2, 28, 22, 0.85) 0%,
+      rgba(2, 28, 22, 0.55) 65%,
+      rgba(2, 28, 22, 0.2) 100%
+    ),
+    url("gambar/bsh-image.png") no-repeat center center / cover fixed;
+}
+
+/* Pembungkus judul bank & card login agar sejajar lurus di sisi kiri */
+.landing-left-container {
+  width: 100%;
+  max-width: 440px; /* Lebar maksimal area judul dan card login */
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 28px; /* Jarak antara judul bank dengan kotak card login */
+  animation: fadeIn 0.45s ease;
+}
+
+.landing-brand-header {
+  text-align: left;
+}
+
+/* Label kecil di atas nama bank ("Internet Banking Syariah") */
+.landing-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  margin-bottom: 14px;
+}
+
+/* Judul besar highlight "BANK SYARIAH HIDAYATULLAH" */
+.landing-bank-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+/* Warna emas khusus untuk kata "HIDAYATULLAH" */
+.landing-bank-title span {
+  color: #fbbf24;
+}
+
+/* Teks deskripsi singkat di bawah nama bank */
+.landing-bank-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(241, 245, 249, 0.82);
+}
+
+/* Kotak Card Login dengan efek kaca buram (Glassmorphism) */
+.login-glass-card {
+  width: 100%;
+  padding: 30px 28px;
+  border-radius: 22px;
+  background: rgba(6, 36, 28, 0.65); /* Hijau gelap transparan */
+  backdrop-filter: blur(18px); /* Efek buram pada gambar di belakang card */
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.26); /* Garis tepi emas tipis */
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.login-card-header {
+  margin-bottom: 22px;
+}
+
+.login-card-header h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.login-card-header p {
+  font-size: 0.86rem;
+  color: rgba(241, 245, 249, 0.72);
+}
+
+.login-form .form-group {
+  margin-bottom: 16px;
+}
+
+.login-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  margin-bottom: 7px;
+}
+
+/* Tombol Masuk pada card login */
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 13px 18px;
+}
+
+/* Keterangan keamanan enkripsi di bagian bawah card login */
+.login-card-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: rgba(241, 245, 249, 0.65);
+}
+
+.login-card-footer svg {
+  width: 15px;
+  height: 15px;
+  color: #fbbf24;
+}
+
+/* ==========================================================================
+   2. WADAH UTAMA DASHBOARD (SETELAH LOGIN)
+   Fungsi: Membagi layar menjadi 2 kolom sejajar: Sidebar (kiri) & Konten (kanan).
+   ========================================================================== */
+.dashboard-wrapper {
+  min-height: 100vh;
+  display: flex; /* Menyusun sidebar dan main-content berdampingan */
+  padding: 20px; /* Jarak tepi luar layar */
+  gap: 24px; /* Jarak pemisah antara sidebar dan kotak konten */
+  background: url("gambar/bsh-image.png") no-repeat center center / cover fixed;
+}
+
+/* ==========================================================================
+   3. SIDEBAR / MENU SAMPING 
+   Fungsi: Mengatur kotak navigasi kiri, header logo, dan mode lipat (collapsed).
+   ========================================================================== */
+.sidebar {
+  width: 275px; /* Lebar sidebar dalam kondisi normal */
+  height: calc(
+    100vh - 40px
+  ); /* Tinggi sidebar penuh dikurangi padding atas-bawah body */
+  position: sticky; /* Sidebar tetap diam menempel saat halaman konten di-scroll */
+  top: 20px;
+  display: flex;
+  flex-direction: column; /* Menyusun header, menu, karakter, dan footer dari atas ke bawah */
   padding: 20px 14px;
   border-radius: 22px;
   background: rgba(6, 36, 28, 0.62);
@@ -32,20 +196,24 @@ body {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(212, 175, 55, 0.22);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  transition: width 0.3s ease;
-  flex-shrink: 0;
+  transition: width 0.3s ease; /* Animasi halus saat sidebar mengecil/melebar */
+  flex-shrink: 0; /* Mencegah lebar sidebar menyusut tertekan konten kanan */
 }
 
+/* Mode Sidebar Mengecil (Aktif saat tombol ikon sidebar diklik) */
 .sidebar.collapsed {
-  width: 76px;
+  width: 76px; /* Lebar menyempit hanya untuk menampilkan ikon */
 }
 
+/* Sembunyikan teks, panah dropdown, submenu, dan karakter saat sidebar dilipat */
 .sidebar.collapsed .label,
 .sidebar.collapsed .chevron,
-.sidebar.collapsed .submenu {
+.sidebar.collapsed .submenu,
+.sidebar.collapsed .sidebar-character {
   display: none;
 }
 
+/* Bagian atas sidebar (Logo ikon + Tulisan Bank Syariah Hidayatullah + Tombol lipat) */
 .sidebar-header {
   display: flex;
   align-items: center;
@@ -86,6 +254,7 @@ body {
   color: #f1f5f9;
 }
 
+/* Tombol ikon untuk melipat/mengecilkan sidebar */
 .toggle-btn {
   background: transparent;
   border: none;
@@ -103,19 +272,25 @@ body {
   color: #fbbf24;
 }
 
-/* Daftar Menu */
+/* ==========================================================================
+   4. DAFTAR MENU & DROPDOWN SUBMENU DI SIDEBAR
+   Fungsi: Mengatur tombol menu utama, efek hover, sorotan aktif, & anak menu.
+   ========================================================================== */
 .sidebar-nav {
+  flex: 1; /* Mengisi sisa ruang vertikal di atas area karakter */
+  min-height: 0; /* Penting agar daftar menu bisa di-scroll tanpa mendorong karakter */
   display: flex;
   flex-direction: column;
   gap: 4px;
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow-y: auto; /* Aktifkan scroll jika semua submenu dibuka */
+  scrollbar-width: none; /* Sembunyikan batang scrollbar di Firefox */
 }
 
 .sidebar-nav::-webkit-scrollbar {
-  display: none;
+  display: none; /* Sembunyikan batang scrollbar di Chrome/Edge */
 }
 
+/* Tombol menu utama (Beranda, Kalkulator, Notifikasi, dll) */
 .nav-item {
   width: 100%;
   display: flex;
@@ -138,28 +313,36 @@ body {
   gap: 13px;
 }
 
+/* Efek saat kursor diarahkan ke tombol menu */
 .nav-item:hover {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
 
+/* Efek sorotan emas pada menu yang sedang dipilih/aktif */
 .nav-item.active {
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.24), rgba(16, 185, 129, 0.14));
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.24),
+    rgba(16, 185, 129, 0.14)
+  );
   color: #fde68a;
   font-weight: 600;
   box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.3);
 }
 
+/* Ikon panah kecil pada menu yang punya submenu */
 .chevron {
   transition: transform 0.25s ease;
   opacity: 0.65;
 }
 
+/* Putar ikon panah 180 derajat saat dropdown terbuka */
 .nav-group.open .chevron {
   transform: rotate(180deg);
 }
 
-/* Submenu Dropdown */
+/* Wadah daftar submenu (tersembunyi secara default) */
 .submenu {
   display: none;
   flex-direction: column;
@@ -168,10 +351,12 @@ body {
   margin: 4px 0 6px;
 }
 
+/* Munculkan submenu ketika parent memiliki class .open */
 .nav-group.open .submenu {
   display: flex;
 }
 
+/* Tombol masing-masing submenu */
 .submenu-item {
   width: 100%;
   background: transparent;
@@ -197,15 +382,63 @@ body {
   font-weight: 500;
 }
 
+/* ==========================================================================
+   5. POSISI KARAKTER & LOGO BSH DI SIDEBAR 
+   ========================================================================== */
+.sidebar-character {
+  position: relative; /* Menjadi titik patokan koordinat bagi gambar di dalamnya */
+  height: 300px; /* Tinggi dikunci tetap agar tidak tergencet saat submenu dibuka */
+  flex-shrink: 0; /* Melarang wadah ini menyusut */
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.img-layer {
+  position: absolute; /* Membuat gambar mengambang & tidak saling mendorong */
+  object-fit: contain;
+  pointer-events: none; /* Agar gambar tidak menghalangi klik mouse */
+}
+
+/* Lapisan 1 (Belakang): Gambar Karakter */
+.img-karakter {
+  z-index: 1; /* Urutan tumpukan di bawah logo */
+  width: 200px; /* Ukuran lebar karakter */
+  bottom: 0; /* Menempel di batas bawah wadah */
+  right: 8px; /* Jarak dari tepi kanan sidebar */
+}
+
+/* Lapisan 2 (Depan): Logo BSH di atas tangan karakter */
+.img-logo-bsh {
+  z-index: 2; /* Urutan tumpukan di atas karakter */
+  width: 8rem; /* Ukuran lebar logo BSH */
+  bottom: 160px;
+  left: -2px;
+  filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.35));
+}
+
+/* ==========================================================================
+   6. TOMBOL KEMBALI KE LOGIN (BAGIAN BAWAH SIDEBAR)
+   Fungsi: Menempatkan tombol keluar/kembali di dasar sidebar.
+   ========================================================================== */
 .sidebar-footer {
-  margin-top: auto;
+  margin-top: auto; /* Mendorong footer ke bagian paling bawah sidebar */
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* --- AREA KONTEN / SECTION HALAMAN --- */
+/* Efek sorotan merah lembut saat kursor menyentuh tombol Kembali ke Login */
+.logout-nav:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+}
+
+/* ==========================================================================
+   7. AREA KONTEN UTAMA (SEBELAH KANAN SIDEBAR)
+   Fungsi: Wadah utama tempat halaman-halaman (<section>) muncul bergantian.
+   ========================================================================== */
 .main-content {
-  flex: 1;
+  flex: 1; /* Mengambil seluruh sisa lebar layar di kanan sidebar */
+  min-width: 0; /* Mencegah tabel lebar merusak tata letak flex */
   border-radius: 22px;
   padding: 36px;
   background: rgba(6, 36, 28, 0.45);
@@ -214,15 +447,18 @@ body {
   border: 1px solid rgba(212, 175, 55, 0.18);
 }
 
+/* Semua section halaman disembunyikan secara default */
 .page-section {
   display: none;
   animation: fadeIn 0.3s ease;
 }
 
+/* Hanya section dengan class .active yang dimunculkan oleh JavaScript */
 .page-section.active {
   display: block;
 }
 
+/* Label badge emas di bagian atas setiap judul halaman */
 .badge {
   display: inline-block;
   padding: 5px 12px;
@@ -248,12 +484,14 @@ body {
   margin-bottom: 22px;
 }
 
+/* Grid otomatis untuk kartu ringkasan saldo di halaman Beranda */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
 
+/* Gaya umum kotak kartu (Card) */
 .card {
   padding: 22px;
   border-radius: 16px;
@@ -267,6 +505,7 @@ body {
   color: #e2e8f0;
 }
 
+/* Angka saldo/nominal berwarna emas mencolok */
 .highlight-text {
   font-size: 1.4rem;
   font-weight: 700;
@@ -278,7 +517,98 @@ body {
   color: rgba(241, 245, 249, 0.6);
 }
 
-/* Form & Kalkulator */
+/* ==========================================================================
+   8. CARD LATAR BELAKANG BSH (TATA LETAK 3 KOLOM: TEKS - GAMBAR - TEKS)
+   Fungsi: Mengatur judul rata tengah di atas, gambar gedung di tengah,
+           serta paragraf penjelasan di samping kiri dan kanannya.
+   ========================================================================== */
+.main-content .card-about {
+  display: grid;
+  /* Kolom kiri (1fr) | Kolom tengah gambar (240px-340px) | Kolom kanan (1fr) */
+  grid-template-columns: 1fr minmax(240px, 340px) 1fr;
+  align-items: center; /* Menyejajarkan teks kiri & kanan di tengah tinggi gambar */
+  gap: 24px 28px;
+  padding: 28px;
+  margin-top: 24px;
+}
+
+/* Judul utama & baris tambahan membentang penuh dari kolom 1 sampai akhir */
+.main-content .card-about > h2,
+.main-content .card-about .about-full-row {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 0;
+}
+
+.main-content .card-about > h2 {
+  font-size: 1.5rem;
+  color: #ffffff;
+  padding-bottom: 6px;
+}
+
+/* Bagian judul & teks tambahan di bagian bawah card (Nilai & Prinsip) */
+.main-content .card-about .about-full-row {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-content .card-about .about-full-row h2,
+.main-content .card-about .about-full-row h3 {
+  font-size: 1.25rem;
+  color: #fbbf24;
+  margin-bottom: 8px;
+}
+
+.main-content .card-about .about-full-row p {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Kolom tengah khusus gambar gedung & keterangannya */
+.main-content .card-about .about-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.main-content .card-about .about-image img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.main-content .card-about .about-image small {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #fde68a;
+}
+
+/* Kolom kiri dan kanan berisi paragraf penjelasan */
+.main-content .card-about .about-text h3 {
+  font-size: 1.05rem;
+  color: #fbbf24;
+  margin-bottom: 8px;
+}
+
+.main-content .card-about .about-text p {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(241, 245, 249, 0.85);
+  text-align: justify;
+}
+
+/* ==========================================================================
+   9. FORM INPUT & TOMBOL UTAMA (TRANSFER, ZIS, DLL)
+   Fungsi: Mengatur tampilan form standar dan tombol gradasi emas.
+   ========================================================================== */
 .form-card {
   max-width: 480px;
 }
@@ -296,10 +626,10 @@ body {
 
 .form-group input {
   width: 100%;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(2, 24, 18, 0.45);
   color: #ffffff;
   font-size: 0.95rem;
   outline: none;
@@ -309,6 +639,7 @@ body {
   border-color: #fbbf24;
 }
 
+/* Tombol aksi utama berwarna gradasi emas */
 .btn-primary {
   width: 100%;
   padding: 12px;
@@ -327,38 +658,10 @@ body {
   transform: translateY(-1px);
 }
 
-.result-box {
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 10px;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #ecfdf5;
-  font-size: 0.95rem;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-svg {
-  width: 19px;
-  height: 19px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex-shrink: 0;
-}
-/* --- KALKULATOR ANGSURAN GLASSMORPHISM --- */
+/* ==========================================================================
+   10. KALKULATOR ANGSURAN & SIMULASI PINJAMAN
+   Fungsi: Mengatur panel input kalkulator, radio button, tombol, dan kartu hasil.
+   ========================================================================== */
 .glass-panel {
   border-radius: 18px;
   background: rgba(6, 36, 28, 0.52);
@@ -370,9 +673,14 @@ svg {
   margin-bottom: 22px;
 }
 
+/* Garis aksen tipis di bagian paling atas setiap panel kalkulator */
 .glass-panel-accent {
   height: 12px;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.35), rgba(212, 175, 55, 0.3));
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.35),
+    rgba(212, 175, 55, 0.3)
+  );
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -380,18 +688,21 @@ svg {
   padding: 24px;
 }
 
+/* Susunan kolom input vertikal */
 .calc-stack {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+/* Baris input yang terbagi menjadi 2 kolom berdampingan */
 .calc-row-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 
+/* Kolom input teks/angka bergaya kaca gelap */
 .glass-input {
   width: 100%;
   padding: 13px 16px;
@@ -401,7 +712,9 @@ svg {
   color: #f8fafc;
   font-size: 0.94rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .glass-input::placeholder {
@@ -413,11 +726,11 @@ svg {
   box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
 }
 
-/* Radio Buttons */
+/* Grup pilihan metode perhitungan (Anuitas, Flat, Efektif) */
 .calc-radio-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 32px;
+  gap: 24px;
   margin: 20px 0;
 }
 
@@ -432,6 +745,7 @@ svg {
   user-select: none;
 }
 
+/* Sembunyikan lingkaran radio asli browser agar diganti lingkaran emas kustom */
 .calc-radio input {
   display: none;
 }
@@ -448,12 +762,15 @@ svg {
 
 .calc-radio input:checked + .radio-dot {
   background: #fbbf24;
-  box-shadow: 0 0 0 3px rgba(2, 44, 34, 0.9), 0 0 0 5px #fbbf24;
+  box-shadow:
+    0 0 0 3px rgba(2, 44, 34, 0.9),
+    0 0 0 5px #fbbf24;
 }
 
-/* Tombol Hitung & Reset */
+/* Baris tombol Hitung & Reset */
 .calc-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -481,7 +798,7 @@ svg {
   color: #ffffff;
 }
 
-/* Ringkasan Hasil (2 Kartu Emas Glassmorphism) */
+/* Grid 2 kartu emas untuk menampilkan hasil perhitungan utama */
 .calc-summary-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -491,7 +808,11 @@ svg {
 .summary-gold-card {
   padding: 20px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.14));
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.26),
+    rgba(217, 119, 6, 0.14)
+  );
   border: 1px solid rgba(251, 191, 36, 0.38);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
@@ -509,9 +830,13 @@ svg {
   font-size: 1.65rem;
   font-weight: 800;
   color: #ffffff;
+  word-break: break-word;
 }
 
-/* Tabel Rincian Angsuran */
+/* ==========================================================================
+   11. TABEL RINCIAN ANGSURAN & LIMIT TENOR
+   Fungsi: Mengatur tampilan tabel scrollable dengan header menempel (sticky).
+   ========================================================================== */
 .table-header-bar {
   display: flex;
   align-items: center;
@@ -535,6 +860,7 @@ svg {
   color: #a7f3d0;
 }
 
+/* Pembungkus tabel agar bisa di-scroll jika barisnya banyak (misal tenor 60 bulan) */
 .glass-table-wrapper {
   width: 100%;
   max-height: 380px;
@@ -545,9 +871,10 @@ svg {
 
 .glass-table {
   width: 100%;
+  min-width: 540px; /* Menjaga kolom tabel tidak berdempetan saat dibuka di HP */
   border-collapse: collapse;
   font-size: 0.9rem;
-  text-align: right;
+  text-align: right; /* Angka nominal rata kanan agar rapi */
 }
 
 .glass-table th,
@@ -556,11 +883,13 @@ svg {
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
+/* Kolom pertama (nomor bulan / tenor) dibuat rata tengah */
 .glass-table th:first-child,
 .glass-table td:first-child {
   text-align: center;
 }
 
+/* Judul kolom tabel menempel di atas saat isi tabel di-scroll */
 .glass-table thead th {
   position: sticky;
   top: 0;
@@ -580,14 +909,10 @@ svg {
   padding: 28px 16px !important;
 }
 
-@media (max-width: 768px) {
-  .calc-row-split,
-  .calc-summary-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-/* --- SIMULASI PLAFON PINJAMAN --- */
+/* ==========================================================================
+   12. DROPDOWN SELECT & KOTAK STATUS KELAYAKAN PINJAMAN
+   Fungsi: Mengatur pilihan akad syariah dan kotak info layak/melebihi limit.
+   ========================================================================== */
 .glass-select {
   appearance: none;
   -webkit-appearance: none;
@@ -611,18 +936,168 @@ svg {
   line-height: 1.5;
 }
 
-.eligibility-box.hidden {
-  display: none;
-}
-
+/* Warna hijau jika pengajuan pinjaman layak disetujui */
 .eligibility-box.eligible {
   background: rgba(16, 185, 129, 0.16);
   border: 1px solid rgba(16, 185, 129, 0.4);
   color: #a7f3d0;
 }
 
+/* Warna kuning/emas jika pengajuan melebihi batas kemampuan */
 .eligibility-box.overlimit {
   background: rgba(245, 158, 11, 0.16);
   border: 1px solid rgba(251, 191, 36, 0.45);
   color: #fde68a;
+}
+
+/* ==========================================================================
+   13. ANIMASI TRANSISI & UKURAN IKON FEATHER (SVG)
+   Fungsi: Animasi halus saat berganti halaman dan ukuran standar semua ikon.
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor; /* Warna ikon otomatis mengikuti warna teks induknya */
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   14. TAMPILAN RESPONSIF (LAYAR PENDEK, TABLET, DAN HP)
+   Fungsi: Menyesuaikan ukuran dan susunan elemen agar rapi di semua perangkat.
+   ========================================================================== */
+
+/* Layar dengan tinggi pendek (<= 680px): Sembunyikan karakter agar menu lega */
+@media (max-height: 680px) {
+  .sidebar-character {
+    display: none;
+  }
+}
+
+/* Layar Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .landing-wrapper {
+    padding: 36px 40px;
+  }
+
+  .dashboard-wrapper {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .sidebar {
+    width: 245px;
+    height: calc(100vh - 32px);
+    top: 16px;
+  }
+
+  .main-content {
+    padding: 26px;
+  }
+
+  /* Card Latar Belakang BSH berubah dari 3 kolom menjadi 1 kolom menumpuk */
+  .main-content .card-about {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .main-content .card-about .about-text p {
+    text-align: center;
+  }
+}
+
+/* Layar HP / Smartphone (<= 768px) */
+@media (max-width: 768px) {
+  /* Penyesuaian Landing Page Login di HP */
+  .landing-wrapper {
+    padding: 24px 18px;
+    align-items: flex-start;
+    background-attachment: scroll; /* Menghindari bug zoom background di browser HP */
+  }
+
+  .landing-left-container {
+    max-width: 100%;
+    gap: 20px;
+  }
+
+  .landing-bank-title {
+    font-size: 1.75rem;
+  }
+
+  .login-glass-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  /* Penyesuaian Dashboard di HP */
+  .dashboard-wrapper {
+    flex-direction: column; /* Sidebar pindah ke atas, Konten pindah ke bawah */
+    padding: 12px;
+    gap: 14px;
+    background-attachment: scroll;
+  }
+
+  .sidebar {
+    width: 100% !important; /* Sidebar melebar penuh mengikuti layar HP */
+    height: auto;
+    position: static;
+    padding: 16px 12px;
+  }
+
+  /* Pastikan teks menu tetap muncul di HP meskipun sebelumnya dilipat di desktop */
+  .sidebar.collapsed .label,
+  .sidebar.collapsed .chevron {
+    display: inline-block;
+  }
+
+  /* Sembunyikan tombol lipat & gambar karakter agar tampilan HP ringkas */
+  .toggle-btn,
+  .sidebar-character {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .page-section h1 {
+    font-size: 1.4rem;
+  }
+
+  /* Input kalkulator & kartu ringkasan menumpuk 1 kolom di HP */
+  .calc-row-split,
+  .calc-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .glass-panel-body {
+    padding: 18px 14px;
+  }
+
+  .summary-amount {
+    font-size: 1.35rem;
+  }
+
+  /* Tombol Hitung & Reset melebar penuh agar mudah ditekan jempol */
+  .btn-calc,
+  .btn-glass-reset {
+    width: 100%;
+    text-align: center;
+  }
 }

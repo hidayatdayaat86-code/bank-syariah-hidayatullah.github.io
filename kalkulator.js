@@ -8,7 +8,7 @@ function formatRupiah(angka) {
 
 /* --------------------------------------------------------------------------
    [Label: Konversi Teks ke Angka Murni]
-   Menghapus simbol/titik pada input teks agar siap dihitung secara matematis.
+   Menghapus simbol/titik padap input teks agar siap dihitung secara matematis.
    -------------------------------------------------------------------------- */
 function parseAngkaRupiah(teks) {
   if (!teks) return 0;

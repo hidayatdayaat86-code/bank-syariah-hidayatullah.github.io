@@ -138,11 +138,15 @@ if (toggleBtn && sidebar) {
 /* --- 3. INPUT FORMAT RUPIAH & EVENT TOMBOL ANTARMUKA --- */
 const rupiahInputIds = [
   'calc-amount',
+  'pinj-income',
+  'pinj-existing',
+  'pinj-request',
   'nominalTransfer',
   'nominalZis',
   'kpr-harga',
   'kpr-dp'
 ];
+
 
 document.addEventListener('input', (e) => {
   if (rupiahInputIds.includes(e.target.id) && typeof formatInputRupiahOtomatis === 'function') {
@@ -176,6 +180,17 @@ document.addEventListener('click', (e) => {
     prosesResetKprUI();
     return;
   }
+    if (e.target.closest('#btnHitungPinjaman')) {
+    prosesHitungPinjamanUI();
+    return;
+  }
+
+  if (e.target.closest('#btnResetPinjaman')) {
+    e.stopPropagation();
+    prosesResetPinjamanUI();
+    return;
+  }
+
 
 
   if (e.target.closest('#btnKirimTransfer')) {

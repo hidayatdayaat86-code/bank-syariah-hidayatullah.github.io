@@ -6,6 +6,8 @@
     <title>BANK SYARIAH HIDAYATULLAH</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="sambutan.css" />
+    <link rel="stylesheet" href="gedung3d.css" />
+    <link rel="stylesheet" href="lokasi.css" />
     <!-- Font Awesome: logo sosial media (Feather tidak punya WhatsApp & TikTok) -->
     <link
       rel="stylesheet"
@@ -14,7 +16,7 @@
   </head>
   <body>
     <!-- ========================================================= -->
-    <!-- HALAMAN AWAL -->
+    <!-- HALAMAN AWAL: SAPAAN SEBELUM LOGIN (sambutan.css & .js)   -->
     <!-- ========================================================= -->
     <div id="sambutan">
       <section class="sambutan-hero">
@@ -26,7 +28,7 @@
           <span
             class="putar-kata"
             id="putarKata"
-            data-kalimat="SELAMAT-DATANG-DI BANK-SYARIAH-HIDAYATULLAH"
+            data-kalimat="Selamat-Datang-di Bank-Syariah-Hidayatullah"
             aria-hidden="true"
           ></span>
         </h1>
@@ -135,10 +137,46 @@
         </div>
       </section>
 
+      <!-- MODEL 3D GEDUNG (gedung3d.css & gedung3d.js) -->
+      <section class="gedung3d">
+        <h2>Gedung Kami</h2>
+        <p>Geser ke kanan atau kiri untuk memutar gedung.</p>
+        <div
+          class="g3-panggung"
+          id="panggung3d"
+          tabindex="0"
+          role="img"
+          aria-label="Model 3D gedung Bank Syariah Hidayatullah, putar dengan tombol panah"
+        >
+          <canvas></canvas>
+        </div>
+      </section>
+
+      <!-- PETA LOKASI (lokasi.css) -->
+      <section class="lokasi">
+        <h2>Lokasi Kami</h2>
+        <!-- GANTI LOKASI: ubah teks setelah "q=" (di peta) dan "destination="
+             (di tombol) dengan alamat atau koordinat bank, contoh: -6.175,106.827 -->
+        <iframe
+          title="Peta lokasi Bank Syariah Hidayatullah"
+          src="https://maps.google.com/maps?q=Monumen+Nasional+Jakarta&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <a
+          class="btn-primary"
+          href="https://www.google.com/maps/dir/?api=1&destination=Monumen+Nasional+Jakarta"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Petunjuk Arah</a
+        >
+      </section>
+
       <dialog class="dialog-cs" id="dialogCs" aria-labelledby="judulCs">
         <h3 id="judulCs">Customer Service</h3>
         <p>Pilih cara menghubungi kami.</p>
-        
+        <!-- GANTI dengan nomor WhatsApp (https://wa.me/62...) dan email resmi -->
         <a
           class="btn-primary"
           href="https://www.whatsapp.com/"
@@ -154,7 +192,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- HALAMAN 1: LANDING PAGE LOGIN    -->
+    <!-- HALAMAN 1: LANDING PAGE LOGIN (RATA KIRI & MINIMALIS)     -->
     <!-- ========================================================= -->
     <section id="landing-login" class="landing-wrapper hidden">
       <div class="landing-left-container">
@@ -278,7 +316,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- HALAMAN 2: DASHBOARD UTAMA (   -->
+    <!-- HALAMAN 2: DASHBOARD UTAMA (TERSEMBUNYI SEBELUM LOGIN)    -->
     <!-- ========================================================= -->
     <div id="dashboard-app" class="dashboard-wrapper hidden">
       <!-- SIDEBAR -->
@@ -1037,6 +1075,7 @@
     <script src="simulasi-pinjaman.js"></script>
     <script src="script.js"></script>
     <script src="sambutan.js"></script>
+    <script src="gedung3d.js"></script>
     <script src="simulasi-kpr.js"></script>
   </body>
 </html>

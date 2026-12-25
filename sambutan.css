@@ -229,7 +229,7 @@
   mask-image: linear-gradient(#000 86%, transparent);
 }
 
-/* --- 4. ANIMASI SAAT DI-SCROLL (class .tampil dipasang oleh sambutan.js) --- */
+
 .sambutan-sosial.tampil .sosial-gambar {
   opacity: 1;
   transform: none;

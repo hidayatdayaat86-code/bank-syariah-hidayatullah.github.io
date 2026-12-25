@@ -5,13 +5,164 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BANK SYARIAH HIDAYATULLAH</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sambutan.css" />
+    <!-- Font Awesome: logo sosial media (Feather tidak punya WhatsApp & TikTok) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
   </head>
   <body>
     <!-- ========================================================= -->
-    <!-- HALAMAN 1: LANDING PAGE LOGIN (RATA KIRI & MINIMALIS)     -->
+    <!-- HALAMAN AWAL -->
     <!-- ========================================================= -->
-    <section id="landing-login" class="landing-wrapper">
+    <div id="sambutan">
+      <section class="sambutan-hero">
+        <h1 class="sambutan-judul">
+          <span class="hanya-pembaca"
+            >Selamat datang di Bank Syariah Hidayatullah</span
+          >
+          <!-- Setiap tanda "-" memisahkan satu kata yang bergantian -->
+          <span
+            class="putar-kata"
+            id="putarKata"
+            data-kalimat="SELAMAT-DATANG-DI BANK-SYARIAH-HIDAYATULLAH"
+            aria-hidden="true"
+          ></span>
+        </h1>
+
+        <div class="sambutan-tombol">
+          <button type="button" class="btn-primary" data-buka="masuk">
+            <i data-feather="log-in"></i>
+            <span>Masuk</span>
+          </button>
+          <button type="button" class="btn-glass-reset" data-buka="daftar">
+            <i data-feather="user-plus"></i>
+            <span>Register</span>
+          </button>
+        </div>
+
+        <button type="button" class="sambutan-gulir" id="btnGulir">
+          <span>Scroll ke bawah</span>
+          <i data-feather="chevron-down"></i>
+        </button>
+      </section>
+
+      <section class="sambutan-sosial" id="sosial">
+        <h2>Terhubung dengan Kami</h2>
+        <div class="sosial-tata">
+          <!-- GANTI setiap href dengan link akun resmi Anda -->
+          <ul class="sosial-kolom">
+            <li class="sosial-item" style="--urutan: 1">
+              <a
+                class="sosial-ikon ikon-whatsapp"
+                href="https://www.whatsapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+              >
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              </a>
+              <span aria-hidden="true">WhatsApp</span>
+            </li>
+            <li class="sosial-item" style="--urutan: 2">
+              <a
+                class="sosial-ikon ikon-instagram"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <span aria-hidden="true">Instagram</span>
+            </li>
+            <li class="sosial-item" style="--urutan: 3">
+              <a
+                class="sosial-ikon ikon-tiktok"
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+              >
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+              </a>
+              <span aria-hidden="true">TikTok</span>
+            </li>
+          </ul>
+
+          <figure class="sosial-gambar">
+            <img src="gambar/Waguri-bsh (2).png" alt="Petugas layanan BSH" />
+          </figure>
+
+          <ul class="sosial-kolom">
+            <li class="sosial-item" style="--urutan: 4">
+              <a
+                class="sosial-ikon ikon-facebook"
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <span aria-hidden="true">Facebook</span>
+            </li>
+            <li class="sosial-item" style="--urutan: 5">
+              <a
+                class="sosial-ikon ikon-youtube"
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+              >
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+              <span aria-hidden="true">YouTube</span>
+            </li>
+            <li class="sosial-item" style="--urutan: 6">
+              <button
+                type="button"
+                class="sosial-ikon ikon-cs"
+                id="btnCs"
+                aria-label="Customer Service"
+              >
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              </button>
+              <span aria-hidden="true">Customer Service</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <dialog class="dialog-cs" id="dialogCs" aria-labelledby="judulCs">
+        <h3 id="judulCs">Customer Service</h3>
+        <p>Pilih cara menghubungi kami.</p>
+        
+        <a
+          class="btn-primary"
+          href="https://www.whatsapp.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Chat WhatsApp</a
+        >
+        <a class="btn-glass-reset" href="mailto:cs@example.com">Kirim Email</a>
+        <button type="button" class="btn-glass-reset" id="btnTutupCs">
+          Tutup
+        </button>
+      </dialog>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: LANDING PAGE LOGIN    -->
+    <!-- ========================================================= -->
+    <section id="landing-login" class="landing-wrapper hidden">
       <div class="landing-left-container">
+        <button type="button" class="kembali-sambutan" id="btnKeSambutan">
+          <i data-feather="arrow-left"></i>
+          <span>Halaman awal</span>
+        </button>
+
         <!-- Highlight Nama Bank di Kiri -->
         <header class="landing-brand-header">
           <div class="landing-brand-badge">
@@ -31,8 +182,10 @@
         <!-- Card Login di Kiri (Glassmorphism Hijau Zamrud & Emas) -->
         <div class="login-glass-card">
           <div class="login-card-header">
-            <h2>Akses Nasabah</h2>
-            <p>Silakan masuk menggunakan User ID dan kata sandi Anda.</p>
+            <h2 id="judulAkses">Akses Nasabah</h2>
+            <p id="teksAkses">
+              Silakan masuk menggunakan User ID dan kata sandi Anda.
+            </p>
           </div>
 
           <form id="loginForm" class="login-form">
@@ -64,6 +217,58 @@
             </button>
           </form>
 
+          <form id="registerForm" class="login-form hidden">
+            <div class="form-group">
+              <label for="daftarNama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="daftarNama"
+                class="glass-input"
+                minlength="3" autocomplete="name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="daftarUserId">User ID</label>
+              <input
+                type="text"
+                id="daftarUserId"
+                class="glass-input"
+                pattern="[A-Za-z0-9._\-]{4,20}" title="4-20 karakter: huruf, angka, titik, garis bawah, atau strip"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="daftarSandi">Kata Sandi (minimal 8 karakter)</label>
+              <input
+                type="password"
+                id="daftarSandi"
+                class="glass-input"
+                minlength="8" autocomplete="new-password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="daftarUlang">Ulangi Kata Sandi</label>
+              <input
+                type="password"
+                id="daftarUlang"
+                class="glass-input"
+                minlength="8" autocomplete="new-password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary btn-login">Daftar</button>
+            <p class="catatan-demo">
+              Mode demo: data pendaftaran tidak dikirim atau disimpan.
+            </p>
+          </form>
+
+          <p class="ganti-form">
+            <span id="teksGanti">Belum punya akun?</span>
+            <button type="button" id="btnGantiForm">Register</button>
+          </p>
+
           <div class="login-card-footer">
             <i data-feather="lock"></i>
             <span>Dilindungi enkripsi keamanan perbankan syariah</span>
@@ -73,7 +278,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- HALAMAN 2: DASHBOARD UTAMA (TERSEMBUNYI SEBELUM LOGIN)    -->
+    <!-- HALAMAN 2: DASHBOARD UTAMA (   -->
     <!-- ========================================================= -->
     <div id="dashboard-app" class="dashboard-wrapper hidden">
       <!-- SIDEBAR -->
@@ -215,7 +420,7 @@
           <div class="card-grid">
             <div class="card">
               <h3>Tabungan Wadiah</h3>
-              <p class="highlight-text">Rp 28.450.000</p>
+              <p class="highlight-text" id="saldoTabungan">Rp 28.450.000</p>
               <small>Bebas biaya administrasi bulanan</small>
             </div>
             <div class="card">
@@ -403,20 +608,142 @@
           </div>
         </section>
 
-        <!-- Submenu Kalkulator 2: Simulasi Kredit -->
+        <!-- Submenu Kalkulator 2: Simulasi Kredit / KPR Syariah (Tampilan) -->
         <section id="simulasi-kredit" class="page-section">
           <span class="badge">Kalkulator Syariah</span>
-          <h1>Simulasi Kredit Syariah (Murabahah)</h1>
+          <h1>SIMULASI KPR SYARIAH (MURABAHAH)</h1>
           <p>
-            Simulasi pembiayaan kepemilikan rumah (KPR Syariah), kendaraan, atau
-            barang produktif dengan margin jual beli yang disepakati di awal.
+            Tampilan simulasi pembiayaan kepemilikan rumah syariah dengan skema
+            harga jual dan margin yang disepakati di awal.
           </p>
-          <div class="card">
-            <h3>Keunggulan Akad Murabahah</h3>
-            <p>
-              Harga jual dan margin keuntungan transparan sejak awal akad,
-              sehingga cicilan tidak berubah mengikuti fluktuasi pasar.
-            </p>
+
+          <!-- Panel Input KPR -->
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-stack">
+                <div class="calc-field">
+                  <label for="kpr-harga">Harga Rumah / Properti (Rp)</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="kpr-harga"
+                    class="glass-input"
+                    placeholder="Contoh: 450.000.000"
+                  />
+                </div>
+
+                <div class="calc-row-split">
+                  <div class="calc-field">
+                    <label for="kpr-dp">Uang Muka / DP (Rp)</label>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="kpr-dp"
+                      class="glass-input"
+                      placeholder="Contoh: 90.000.000"
+                    />
+                  </div>
+
+                  <div class="calc-field">
+                    <label for="kpr-margin"
+                      >Margin / Nisbah per Tahun (%)</label
+                    >
+                    <input
+                      type="number"
+                      id="kpr-margin"
+                      class="glass-input"
+                      placeholder="Contoh: 7.5"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                    />
+                  </div>
+                </div>
+
+                <div class="calc-row-split">
+                  <div class="calc-field">
+                    <label for="kpr-tenor">Jangka Waktu / Tenor (Tahun)</label>
+                    <input
+                      type="number"
+                      id="kpr-tenor"
+                      class="glass-input"
+                      placeholder="Contoh: 15"
+                      min="1"
+                      max="25"
+                    />
+                  </div>
+
+                  <div class="calc-field">
+                    <label for="kpr-date">Tanggal Akad / Mulai Cicilan</label>
+                    <input type="date" id="kpr-date" class="glass-input" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-actions" style="margin-top: 20px">
+                <button
+                  type="button"
+                  class="btn-primary btn-calc"
+                  id="btnSimulasiKpr"
+                >
+                  SIMULASIKAN KPR
+                </button>
+                <button type="button" class="btn-glass-reset" id="btnResetKpr">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Ringkasan Hasil KPR -->
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="calc-summary-grid">
+                <div class="summary-gold-card">
+                  <span class="summary-title">PLAFON PEMBIAYAAN KPR</span>
+                  <div class="summary-amount" id="kprValPlafon">Rp 0</div>
+                </div>
+                <div class="summary-gold-card">
+                  <span class="summary-title">ESTIMASI ANGSURAN / BULAN</span>
+                  <div class="summary-amount" id="kprValCicilan">Rp 0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Jadwal Angsuran KPR -->
+          <div class="glass-panel">
+            <div class="glass-panel-accent"></div>
+            <div class="glass-panel-body">
+              <div class="table-header-bar">
+                <h3>Jadwal Angsuran KPR Syariah</h3>
+                <span class="table-method-badge">Akad Murabahah</span>
+              </div>
+              <div class="glass-table-wrapper">
+                <table class="glass-table">
+                  <thead>
+                    <tr>
+                      <th>Bulan</th>
+                      <th>Tanggal Angsuran</th>
+                      <th>Pokok</th>
+                      <th>Margin</th>
+                      <th>Total Angsuran</th>
+                      <th>Sisa Pokok</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelKprBody">
+                    <tr>
+                      <td colspan="6" class="table-empty">
+                        Lengkapi data harga rumah, DP, margin, dan tenor untuk
+                        melihat tampilan jadwal KPR.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -434,7 +761,7 @@
             <div class="glass-panel-body">
               <div class="calc-stack">
                 <label for="calc-amount"
-                  >Tanggal Peminjaman (Tanggal Angsuran)</label
+                  >Jumlah Pembiayaan / Pinjaman (Rp)</label
                 >
                 <input
                   type="text"
@@ -443,9 +770,7 @@
                   class="glass-input"
                   placeholder="Jumlah Pembiayaan / Pinjaman (Rp) — contoh: 50.000.000"
                 />
-                <label for="calc-rate"
-                  >Tanggal Peminjaman (Tanggal Angsuran)</label
-                >
+                <label for="calc-rate">Margin / Bagi Hasil per Tahun (%)</label>
                 <input
                   type="number"
                   id="calc-rate"
@@ -455,22 +780,20 @@
                   max="100"
                   step="0.1"
                 />
-                <label for="calc-tenor"
-                  >Tanggal Peminjaman (Tanggal Angsuran)</label
-                >
                 <div class="calc-row-split">
-                  <input
-                    type="number"
-                    id="calc-tenor"
-                    class="glass-input"
-                    placeholder="Tenor (Bulan)"
-                    min="1"
-                    max="360"
-                  />
                   <div class="calc-field">
-                    <label for="calc-start-date"
-                      >Tanggal Peminjaman (Tanggal Angsuran)</label
-                    >
+                    <label for="calc-tenor">Tenor (Bulan)</label>
+                    <input
+                      type="number"
+                      id="calc-tenor"
+                      class="glass-input"
+                      placeholder="Tenor (Bulan)"
+                      min="1"
+                      max="360"
+                    />
+                  </div>
+                  <div class="calc-field">
+                    <label for="calc-start-date">Tanggal Peminjaman</label>
                     <input
                       type="date"
                       id="calc-start-date"
@@ -711,6 +1034,9 @@
 
     <script src="https://unpkg.com/feather-icons"></script>
     <script src="kalkulator.js"></script>
+    <script src="simulasi-pinjaman.js"></script>
     <script src="script.js"></script>
+    <script src="sambutan.js"></script>
+    <script src="simulasi-kpr.js"></script>
   </body>
 </html>

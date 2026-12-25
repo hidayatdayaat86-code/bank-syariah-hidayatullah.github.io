@@ -8,6 +8,7 @@ if (typeof feather !== 'undefined') {
 
 /* --- 1. LOGIN, LOGOUT & PERSISTENSI SESI SAAT REFRESH --- */
 const landingSection = document.getElementById('landing-login');
+const sambutanSection = document.getElementById('sambutan');
 const dashboardApp = document.getElementById('dashboard-app');
 const loginForm = document.getElementById('loginForm');
 const btnBackToLogin = document.getElementById('btnBackToLogin');
@@ -53,12 +54,14 @@ function pulihkanSesiSaatRefresh() {
   const halamanTerakhir = sessionStorage.getItem(STORAGE_PAGE_KEY) || 'home';
 
   if (sudahLogin) {
+    sambutanSection?.classList.add('hidden');
     landingSection?.classList.add('hidden');
     dashboardApp?.classList.remove('hidden');
     bukaHalaman(halamanTerakhir);
   } else {
     dashboardApp?.classList.add('hidden');
-    landingSection?.classList.remove('hidden');
+    landingSection?.classList.add('hidden');
+    sambutanSection?.classList.remove('hidden');
   }
 }
 
@@ -105,6 +108,8 @@ dropdownTriggers.forEach((trigger) => {
   trigger.addEventListener('click', () => {
     if (sidebar && sidebar.classList.contains('collapsed')) {
       sidebar.classList.remove('collapsed');
+      trigger.parentElement.classList.add('open');
+      return;
     }
     trigger.parentElement.classList.toggle('open');
   });
@@ -134,7 +139,9 @@ if (toggleBtn && sidebar) {
 const rupiahInputIds = [
   'calc-amount',
   'nominalTransfer',
-  'nominalZis'
+  'nominalZis',
+  'kpr-harga',
+  'kpr-dp'
 ];
 
 document.addEventListener('input', (e) => {
@@ -142,6 +149,10 @@ document.addEventListener('input', (e) => {
     formatInputRupiahOtomatis(e.target);
   }
 });
+
+function ambilSaldoTabungan() {
+  return parseAngkaRupiah(document.getElementById('saldoTabungan')?.textContent);
+}
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('#btnHitungAngsuran')) {
@@ -155,11 +166,31 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  if (e.target.closest('#btnSimulasiKpr')) {
+    prosesSimulasiKprUI();
+    return;
+  }
+
+  if (e.target.closest('#btnResetKpr')) {
+    e.stopPropagation();
+    prosesResetKprUI();
+    return;
+  }
+
+
   if (e.target.closest('#btnKirimTransfer')) {
     const rek = document.getElementById('rekTujuan')?.value.trim();
     const nom = parseAngkaRupiah(document.getElementById('nominalTransfer')?.value);
-    if (!rek || nom <= 0) {
-      alert('Mohon isi nomor rekening tujuan dan nominal transfer dengan benar.');
+    if (!/^\d{10,16}$/.test(rek)) {
+      alert('Nomor rekening tujuan harus 10-16 digit angka.');
+      return;
+    }
+    if (nom <= 0) {
+      alert('Mohon isi nominal transfer.');
+      return;
+    }
+    if (nom > ambilSaldoTabungan()) {
+      alert(`Saldo tidak cukup. Saldo Anda ${formatRupiah(ambilSaldoTabungan())}.`);
       return;
     }
     alert(`Simulasi transfer sebesar ${formatRupiah(nom)} ke rekening ${rek} berhasil diproses.`);
@@ -172,6 +203,10 @@ document.addEventListener('click', (e) => {
     const nom = parseAngkaRupiah(document.getElementById('nominalZis')?.value);
     if (nom <= 0) {
       alert('Mohon masukkan nominal penyaluran zakat/infak.');
+      return;
+    }
+    if (nom > ambilSaldoTabungan()) {
+      alert(`Saldo tidak cukup. Saldo Anda ${formatRupiah(ambilSaldoTabungan())}.`);
       return;
     }
     alert(`Terima kasih. Penyaluran dana sebesar ${formatRupiah(nom)} telah tercatat.`);

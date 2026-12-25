@@ -1,5 +1,3 @@
-
-
 /* --------------------------------------------------------------------------
    [Label: Format Tampilan Rupiah]
    Mengubah nilai angka menjadi teks Rupiah (contoh: 150000 -> "Rp 150.000").

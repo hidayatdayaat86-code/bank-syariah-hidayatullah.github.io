@@ -2,7 +2,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box; /* Memastikan padding & border tidak menambah lebar elemen */
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family:
+    "Open Sans",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 body {
@@ -10,7 +15,6 @@ body {
   color: #f8fafc; /* Warna teks default (putih keabu-abuan terang) */
   overflow-x: hidden; /* Mencegah munculnya scroll horizontal ke samping */
   background-color: #022c22;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 button,
@@ -19,6 +23,8 @@ select,
 textarea {
   font-family: inherit;
 }
+
+
 
 /* Class pembantu untuk menyembunyikan halaman (dipakai JS saat pindah Login <-> Dashboard) */
 .hidden {
